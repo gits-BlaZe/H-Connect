@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HConnect | Settings</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #f7f7f9;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Top Navbar */
+    .navbar {
+      background: #ffffff;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 1px 8px rgba(0, 0, 0, 0.05);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid #e5e5e5;
+    }
+
+    .navbar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .navbar-left .hamburger {
+      display: none;
+      font-size: 22px;
+      cursor: pointer;
+      color: #1a73e8;
+      transition: color 0.2s ease;
+    }
+
+    .navbar-left .hamburger:hover {
+      color: #1557b0;
+    }
+
+    .navbar-left img {
+      height: 36px;
+    }
+
+    .navbar-left span {
+      font-size: 20px;
+      font-weight: 600;
+      color: #1a73e8;
+    }
+
+    .navbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .navbar-right .username-container {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      position: relative;
+    }
+
+    .navbar-right .username-container span {
+      font-size: 14px;
+      font-weight: 500;
+      color: #333;
+    }
+
+    .navbar-right .notification {
+      position: relative;
+      cursor: pointer;
+    }
+
+    .navbar-right .notification .material-icons {
+      font-size: 20px;
+      color: #666;
+      transition: color 0.2s ease;
+    }
+
+    .navbar-right .notification:hover .material-icons {
+      color: #1a73e8;
+    }
+
+    .navbar-right .notification .badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      background: #e63946;
+      color: #fff;
+      font-size: 9px;
+      font-weight: 600;
+      padding: 2px 4px;
+      border-radius: 10px;
+      display: none;
+    }
+
+    .profile-dropdown {
+      position: relative;
+    }
+
+    .profile-dropdown .profile-pic-container {
+      position: relative;
+      display: inline-block;
+    }
+
+    .profile-dropdown img {
+      height: 32px;
+      width: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 1px solid #e5e5e5;
+      transition: border-color 0.2s ease;
+    }
+
+    .profile-dropdown img:hover {
+      border-color: #1a73e8;
+    }
+
+    .profile-dropdown .online-dot {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 12px;
+      height: 12px;
+      background: #34c759;
+      border-radius: 50%;
+      border: 2px solid #fff;
+    }
+
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: 40px;
+      background: #fff;
+      min-width: 140px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      border-radius: 8px;
+      z-index: 1002;
+      border: 1px solid #e5e5e5;
+    }
+
+    .dropdown-menu a {
+      display: block;
+      padding: 8px 12px;
+      color: #333;
+      text-decoration: none;
+      font-size: 13px;
+      transition: background 0.2s ease;
+    }
+
+    .dropdown-menu a:hover {
+      background: #f5f5f5;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 240px;
+      background: #fff;
+      position: fixed;
+      top: 58px;
+      left: 0;
+      bottom: 0;
+      padding: 12px;
+      box-shadow: 1px 0 8px rgba(0, 0, 0, 0.05);
+      transition: transform 0.3s ease;
+      z-index: 999;
+      border-right: 1px solid #e5e5e5;
+      overflow-y: auto;
+    }
+
+    .sidebar h2 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #1a73e8;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e5e5e5;
+    }
+
+    .sidebar a {
+      display: flex;
+      align-items: center;
+      padding: 8px 12px;
+      color: #333;
+      text-decoration: none;
+      font-size: 14px;
+      border-radius: 6px;
+      margin-bottom: 4px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .sidebar a:hover {
+      background: #f5f5f5;
+      color: #1a73e8;
+    }
+
+    .sidebar a.active {
+      background: #1a73e8;
+      color: #fff;
+    }
+
+    .sidebar a .material-icons {
+      margin-right: 8px;
+      font-size: 20px;
+    }
+
+    /* Content Area */
+    .content-wrapper {
+      margin-left: 240px;
+      padding: 16px;
+    }
+
+    .main-container {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    /* Settings Sections */
+    .settings-section {
+      background: #fff;
+      padding: 16px;
+      border-radius: 8px;
+      box-shadow: 0 1px 8px rgba(0,0,0,0.05);
+      border: 1px solid #e5e5e5;
+      margin-bottom: 16px;
+      animation: slideIn 0.3s ease;
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .settings-section h2 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .settings-section h2 .material-icons {
+      font-size: 20px;
+      color: #1a73e8;
+    }
+
+    .settings-section .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .settings-section .form-group label {
+      font-size: 13px;
+      font-weight: 500;
+      color: #666;
+    }
+
+    .settings-section .form-group input,
+    .settings-section .form-group .file-input {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #e5e5e5;
+      border-radius: 6px;
+      font-size: 13px;
+      background: #f5f5f5;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .settings-section .form-group input:focus {
+      border-color: #1a73e8;
+      background: #fff;
+      outline: none;
+    }
+
+    .settings-section .form-group .file-input {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0;
+      background: none;
+      border: none;
+    }
+
+    .settings-section .form-group .file-input .material-icons {
+      font-size: 20px;
+      color: #666;
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .settings-section .form-group .file-input .material-icons:hover {
+      color: #1a73e8;
+    }
+
+    .settings-section .form-group .file-input input {
+      display: none;
+    }
+
+    .settings-section .form-group .file-input img {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 1px solid #e5e5e5;
+      margin-top: 8px;
+    }
+
+    .settings-section .form-group .toggle {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .settings-section .form-group .toggle input {
+      width: auto;
+      appearance: none;
+      width: 40px;
+      height: 20px;
+      background: #ccc;
+      border-radius: 20px;
+      position: relative;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .settings-section .form-group .toggle input::before {
+      content: '';
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      background: #fff;
+      border-radius: 50%;
+      top: 2px;
+      left: 2px;
+      transition: transform 0.2s ease;
+    }
+
+    .settings-section .form-group .toggle input:checked {
+      background: #1a73e8;
+    }
+
+    .settings-section .form-group .toggle input:checked::before {
+      transform: translateX(20px);
+    }
+
+    .settings-section .form-group .toggle span {
+      font-size: 13px;
+      color: #333;
+    }
+
+    .save-button {
+      display: flex;
+      justify-content: center;
+      margin-top: 16px;
+    }
+
+    .save-button button {
+      background: #1a73e8;
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .save-button button:hover {
+      background: #1557b0;
+      transform: translateY(-1px);
+    }
+
+    .save-button button:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .navbar-left .hamburger {
+        display: block;
+      }
+
+      .sidebar {
+        transform: translateX(-100%);
+      }
+
+      .sidebar.active {
+        transform: translateX(0);
+      }
+
+      .content-wrapper {
+        margin-left: 0;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .settings-section h2 {
+        font-size: 14px;
+      }
+
+      .settings-section .form-group label,
+      .settings-section .form-group input,
+      .settings-section .form-group .toggle span {
+        font-size: 12px;
+      }
+
+      .settings-section .form-group .file-input img {
+        width: 50px;
+        height: 50px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navbar -->
+  <div class="navbar">
+    <div class="navbar-left">
+      <span class="material-icons hamburger" onclick="toggleSidebar()">menu</span>
+      <img src="hlogo.png" alt="HConnect Logo" />
+      <span>HConnect</span>
+    </div>
+    <div class="navbar-right">
+      <div class="username-container">
+        <span id="username">User</span>
+        <div class="notification" onclick="showNotifications()">
+          <span class="material-icons">notifications</span>
+          <span class="badge" id="notificationBadge">0</span>
+        </div>
+      </div>
+      <div class="profile-dropdown">
+        <div class="profile-pic-container">
+          <img id="profilePic" src="default-avatar.png" alt="Profile" onclick="toggleDropdown()" />
+          <div class="online-dot" id="onlineDot"></div>
+        </div>
+        <div class="dropdown-menu" id="dropdownMenu">
+          <a href="dashboard.html">Home</a>
+          <a href="announcement.html">Announcements</a>
+          <a href="complaints.html">Complaints</a>
+          <a href="lostfound.html">Lost & Found</a>
+          <a href="hygiene.html">Hygiene</a>
+          <a href="contact.html">Messages</a>
+          <a href="profile.html">View Profile</a>
+          <a href="settings.html" class="active">Settings</a>
+          <a href="#" onclick="signOut()">Sign Out</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <h2>Navigation</h2>
+    <a href="dashboard.html"><span class="material-icons">home</span>Home</a>
+    <a href="announcement.html"><span class="material-icons">campaign</span>Announcements</a>
+    <a href="complaints.html"><span class="material-icons">report</span>Complaints</a>
+    <a href="lostfound.html"><span class="material-icons">search</span>Lost & Found</a>
+    <a href="hygiene.html"><span class="material-icons">cleaning_services</span>Hygiene</a>
+    <a href="contact.html"><span class="material-icons">contact_mail</span>Messages</a>
+  </div>
+
+  <!-- Content Area -->
+  <div class="content-wrapper">
+    <div class="main-container">
+      <!-- Profile Settings -->
+      <div class="settings-section">
+        <h2>
+          <span class="material-icons">person</span>
+          Profile Settings
+        </h2>
+        <div class="form-group">
+          <label for="displayName">Display Name</label>
+          <input type="text" id="displayName" placeholder="Enter your display name" />
+        </div>
+        <div class="form-group">
+          <label>Profile Picture</label>
+          <div class="file-input">
+            <span class="material-icons" onclick="document.getElementById('profileImage').click()">image</span>
+            <input type="file" id="profileImage" accept="image/*" onchange="previewProfileImage(event)" />
+            <img id="profileImagePreview" src="default-avatar.png" alt="Profile Preview" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Security -->
+      <div class="settings-section">
+        <h2>
+          <span class="material-icons">lock</span>
+          Security
+        </h2>
+        <div class="form-group">
+          <label for="newPassword">New Password</label>
+          <input type="password" id="newPassword" placeholder="Enter new password" />
+        </div>
+        <div class="form-group">
+          <label for="confirmPassword">Confirm Password</label>
+          <input type="password" id="confirmPassword" placeholder="Confirm new password" />
+        </div>
+      </div>
+
+      <!-- Notifications -->
+      <div class="settings-section">
+        <h2>
+          <span class="material-icons">notifications</span>
+          Notifications
+        </h2>
+        <div class="form-group">
+          <label>Enable Notifications</label>
+          <div class="toggle">
+            <input type="checkbox" id="enableNotifications" />
+            <span id="notificationStatus">Enabled</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Save Changes -->
+      <div class="save-button">
+        <button onclick="saveSettings()">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase & Scripts -->
+  <script src="https://www.gstatic.com/firebasejs/10.10.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.10.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.10.0/firebase-database-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.10.0/firebase-storage-compat.js"></script>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyCAgdzfUF7cfktDdjf-8T8UgmK5p_4Ol9I",
+      authDomain: "hconnect-41c7c.firebaseapp.com",
+      projectId: "hconnect-41c7c",
+      storageBucket: "hconnect-41c7c.appspot.com",
+      messagingSenderId: "927970333668",
+      appId: "1:927970333668:web:541f523bea1a7f9549adf1"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+    const storage = firebase.storage();
+    const auth = firebase.auth();
+
+    let currentUser = {};
+    let unreadMessages = 0;
+
+    firebase.auth().onAuthStateChanged((user) => {
+      if (user) {
+        currentUser = {
+          uid: user.uid,
+          name: user.displayName || "User",
+          photo: user.photoURL || "default-avatar.png"
+        };
+        document.getElementById('username').textContent = currentUser.name;
+        document.getElementById('profilePic').src = currentUser.photo;
+        document.getElementById('profileImagePreview').src = currentUser.photo;
+        document.getElementById('onlineDot').style.display = 'block';
+        document.getElementById('displayName').value = currentUser.name;
+        loadSettings();
+        loadNotifications();
+      } else {
+        window.location.href = "index.html";
+      }
+    });
+
+    function toggleDropdown() {
+      const menu = document.getElementById('dropdownMenu');
+      menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+    }
+
+    window.onclick = function(event) {
+      if (!event.target.matches('#profilePic')) {
+        const dropdown = document.getElementById('dropdownMenu');
+        if (dropdown && dropdown.style.display === 'block') {
+          dropdown.style.display = 'none';
+        }
+      }
+    };
+
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      sidebar.classList.toggle('active');
+    }
+
+    function signOut() {
+      firebase.auth().signOut().then(() => {
+        window.location.href = "index.html";
+      }).catch((error) => {
+        alert("Sign out failed: " + error.message);
+      });
+    }
+
+    function previewProfileImage(event) {
+      const file = event.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          document.getElementById('profileImagePreview').src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    function loadSettings() {
+      db.ref(`users/${currentUser.uid}`).once("value", snapshot => {
+        const data = snapshot.val();
+        if (data && data.enableNotifications !== undefined) {
+          const enableNotifications = data.enableNotifications;
+          document.getElementById('enableNotifications').checked = enableNotifications;
+          document.getElementById('notificationStatus').textContent = enableNotifications ? "Enabled" : "Disabled";
+        }
+      });
+    }
+
+    function saveSettings() {
+      const displayName = document.getElementById('displayName').value.trim();
+      const newPassword = document.getElementById('newPassword').value;
+      const confirmPassword = document.getElementById('confirmPassword').value;
+      const profileImageFile = document.getElementById('profileImage').files[0];
+      const enableNotifications = document.getElementById('enableNotifications').checked;
+      const saveButton = document.querySelector('.save-button button');
+
+      if (!displayName) {
+        alert("Display name cannot be empty.");
+        return;
+      }
+
+      if (newPassword && newPassword !== confirmPassword) {
+        alert("Passwords do not match.");
+        return;
+      }
+
+      saveButton.disabled = true;
+      saveButton.textContent = "Saving...";
+
+      const updates = [];
+      const userUpdates = {};
+
+      // Update display name
+      updates.push(auth.currentUser.updateProfile({ displayName }));
+
+      // Update profile picture if a new image is selected
+      if (profileImageFile) {
+        const storageRef = storage.ref(`profileImages/${currentUser.uid}/${Date.now()}_${profileImageFile.name}`);
+        updates.push(
+          storageRef.put(profileImageFile)
+            .then(snapshot => snapshot.ref.getDownloadURL())
+            .then(url => {
+              currentUser.photo = url;
+              return auth.currentUser.updateProfile({ photoURL: url });
+            })
+        );
+      }
+
+      // Update password if provided
+      if (newPassword) {
+        updates.push(auth.currentUser.updatePassword(newPassword));
+      }
+
+      // Update notification settings in the database
+      userUpdates.enableNotifications = enableNotifications;
+
+      // Save all updates
+      Promise.all(updates)
+        .then(() => {
+          return db.ref(`users/${currentUser.uid}`).update(userUpdates);
+        })
+        .then(() => {
+          document.getElementById('username').textContent = displayName;
+          document.getElementById('profilePic').src = currentUser.photo;
+          document.getElementById('notificationStatus').textContent = enableNotifications ? "Enabled" : "Disabled";
+          alert("Settings updated successfully!");
+          document.getElementById('newPassword').value = '';
+          document.getElementById('confirmPassword').value = '';
+        })
+        .catch(error => {
+          alert("Failed to update settings: " + error.message);
+        })
+        .finally(() => {
+          saveButton.disabled = false;
+          saveButton.textContent = "Save Changes";
+        });
+    }
+
+    function loadNotifications() {
+      db.ref("messages").on("value", snapshot => {
+        const data = snapshot.val();
+        unreadMessages = 0;
+
+        if (data) {
+          Object.keys(data).forEach(chatId => {
+            if (chatId.includes(currentUser.uid)) {
+              const messages = Object.values(data[chatId]);
+              messages.forEach(msg => {
+                if (msg.recipientUid === currentUser.uid && !msg.read) {
+                  unreadMessages++;
+                }
+              });
+            }
+          });
+        }
+
+        updateNotifications();
+      });
+    }
+
+    function updateNotifications() {
+      const badge = document.getElementById('notificationBadge');
+      badge.textContent = unreadMessages;
+      badge.style.display = unreadMessages > 0 ? 'inline-block' : 'none';
+    }
+
+    function showNotifications() {
+      alert(`You have ${unreadMessages} unread messages.`);
+    }
+  </script>
+</body>
+</html>

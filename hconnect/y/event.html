@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HConnect | Events</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-image: url('plains.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      position: relative;
+      z-index: 0;
+    }
+
+    .navbar, .sidebar, .section, .event-item {
+      background-color: rgba(255, 255, 255, 0.9);
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Top Navbar */
+    .navbar {
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    .navbar-left {
+      display: flex;
+      align-items: center;
+    }
+
+    .navbar-left .hamburger {
+      display: none;
+      font-size: 24px;
+      cursor: pointer;
+      color: #1b74e4;
+      margin-right: 15px;
+    }
+
+    .navbar-left .hamburger:hover {
+      color: #0a58ca;
+    }
+
+    .navbar-left img {
+      height: 40px;
+      margin-right: 10px;
+    }
+
+    .navbar-left span {
+      font-size: 22px;
+      font-weight: 600;
+      color: #1b74e4;
+    }
+
+    .navbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .username-container {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      position: relative;
+    }
+
+    .navbar-right .notification {
+      position: relative;
+      cursor: pointer;
+      order: -1;
+    }
+
+    .navbar-right .notification .material-icons {
+      font-size: 20px;
+      color: #666;
+      transition: color 0.2s ease;
+    }
+
+    .navbar-right .notification:hover .material-icons {
+      color: #1a73e8;
+    }
+
+    .navbar-right .notification .badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      background: #e63946;
+      color: #fff;
+      font-size: 9px;
+      font-weight: 600;
+      padding: 2px 4px;
+      border-radius: 10px;
+      display: none;
+    }
+
+    .navbar-right .username-container span {
+      font-size: 14px;
+      font-weight: 500;
+      color: #333;
+    }
+
+    .profile-dropdown {
+      position: relative;
+      display: inline-block;
+    }
+
+    .profile-dropdown .profile-pic-container {
+      position: relative;
+      display: inline-block;
+    }
+
+    .profile-dropdown img {
+      height: 36px;
+      width: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 1px solid #e0e0e0;
+      transition: border-color 0.3s ease;
+    }
+
+    .profile-dropdown img:hover {
+      border-color: #1b74e4;
+    }
+
+    .profile-dropdown .online-dot {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 14px;
+      height: 14px;
+      background: #2ecc71;
+      border-radius: 50%;
+      border: 2px solid #fff;
+    }
+
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: 48px;
+      background-color: white;
+      min-width: 140px;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+      border-radius: 6px;
+      z-index: 1002;
+      overflow: hidden;
+      border: 1px solid #e0e0e0;
+    }
+
+    .dropdown-menu a {
+      display: block;
+      padding: 10px 12px;
+      color: #333;
+      text-decoration: none;
+      font-size: 14px;
+      transition: background 0.3s ease;
+    }
+
+    .dropdown-menu a:hover {
+      background: #f5f5f5;
+    }
+
+    /* Left Sidebar */
+    .sidebar {
+      width: 220px;
+      min-width: 220px;
+      max-width: 220px;
+      overflow-x: hidden;
+      word-wrap: break-word;
+      white-space: normal;
+      height: calc(100vh - 70px);
+      position: fixed;
+      top: 70px;
+      left: 0;
+      padding: 20px;
+      box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+      transition: transform 0.3s ease;
+      z-index: 999;
+    }
+
+    .sidebar h2 {
+      font-size: 18px;
+      font-weight: 600;
+      color: #1b74e4;
+      margin-bottom: 20px;
+    }
+
+    .sidebar a {
+      display: flex;
+      align-items: center;
+      padding: 10px 12px;
+      color: #333;
+      text-decoration: none;
+      font-size: 14px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .sidebar a:hover {
+      background: #f5f5f5;
+      color: #1b74e4;
+    }
+
+    .sidebar a.active {
+      background-color: #1b74e4;
+      color: #fff;
+    }
+
+    .sidebar a .material-icons {
+      margin-right: 10px;
+      font-size: 20px;
+    }
+
+    /* Content Area */
+    .content-wrapper {
+      margin-left: 220px;
+      padding: 20px;
+    }
+
+    .main-container {
+      max-width: 900px; /* Increased width for wider content */
+      margin: 0 auto;
+      padding: 0 15px;
+    }
+
+    .section {
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      border: 1px solid #e0e0e0;
+    }
+
+    .section h2 {
+      font-size: 18px;
+      font-weight: 600;
+      color: #1b74e4;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section h2 .material-icons {
+      font-size: 22px;
+      color: #1b74e4;
+    }
+
+    /* Event Creator */
+    .event-creator {
+      background: #ffffff;
+      padding: 15px;
+      border-radius: 10px;
+      border: 1px solid #e0e0e0;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+
+    .event-creator .post-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+      margin-bottom: 15px;
+    }
+
+    .event-creator img {
+      height: 40px;
+      width: 40px;
+      border-radius: 50%;
+      border: 2px solid #e0e0e0;
+      object-fit: cover;
+    }
+
+    .event-creator textarea {
+      flex: 1;
+      padding: 10px 15px;
+      border-radius: 12px;
+      border: 1px solid #e0e0e0;
+      font-size: 15px;
+      resize: none;
+      min-height: 60px;
+      max-height: 120px;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      background: #f9f9f9;
+    }
+
+    .event-creator textarea:focus {
+      border-color: #1b74e4;
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(27, 116, 228, 0.1);
+      background: #fff;
+    }
+
+    .event-creator .upload-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      border-top: 1px solid #e0e0e0;
+      padding-top: 10px;
+    }
+
+    .event-creator .upload-controls .photo-icon {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      color: #666;
+      font-size: 14px;
+      padding: 6px 12px;
+      border-radius: 20px;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .event-creator .upload-controls .photo-icon:hover {
+      background: #e8f0fe;
+      color: #1b74e4;
+    }
+
+    .event-creator .upload-controls input[type="file"] {
+      display: none;
+    }
+
+    .event-creator .upload-controls button {
+      background: #1b74e4;
+      color: #fff;
+      border: none;
+      padding: 8px 20px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      transition: background 0.3s ease;
+      position: relative;
+    }
+
+    .event-creator .upload-controls button:hover {
+      background: #0a58ca;
+    }
+
+    .event-creator .upload-controls button:disabled {
+      background: #cccccc;
+      cursor: not-allowed;
+    }
+
+    .event-creator .upload-controls button .spinner {
+      display: none;
+      width: 16px;
+      height: 16px;
+      border: 2px solid #fff;
+      border-top: 2px solid transparent;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+
+    .event-creator .upload-controls button.loading .spinner {
+      display: inline-block;
+    }
+
+    .event-creator .upload-controls button.loading span {
+      display: none;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .image-preview {
+      margin-top: 10px;
+      max-width: 100%;
+      max-height: 200px;
+      border-radius: 8px;
+      display: none;
+      border: 1px solid #e0e0e0;
+    }
+
+    /* Event Feed */
+    .event-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .event-item {
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      border: 1px solid #e0e0e0;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      animation: fadeIn 0.5s ease-in-out;
+    }
+
+    .event-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: translateY(10px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .event-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 15px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    .event-header img {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #e0e0e0;
+      transition: border-color 0.3s ease;
+    }
+
+    .event-header img:hover {
+      border-color: #1b74e4;
+    }
+
+    .event-header .user-info {
+      flex-grow: 1;
+    }
+
+    .event-header .user-info h3 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #333;
+      margin: 0;
+    }
+
+    .event-header .user-info p {
+      font-size: 13px;
+      color: #777;
+      margin: 0;
+    }
+
+    .event-content p {
+      font-size: 15px;
+      color: #333;
+      line-height: 1.6;
+      margin: 10px 0;
+    }
+
+    .event-content img {
+      width: 100%;
+      max-height: 600px;
+      object-fit: contain;
+      border-radius: 10px;
+      margin-top: 15px;
+      border: 1px solid #e0e0e0;
+      transition: transform 0.3s ease;
+    }
+
+    .event-content img:hover {
+      transform: scale(1.02);
+    }
+
+    /* Loading State */
+    .loading {
+      text-align: center;
+      font-size: 14px;
+      color: #666;
+      padding: 15px;
+      background: #f5f5f5;
+      border-radius: 8px;
+      margin-bottom: 15px;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .navbar-left .hamburger {
+        display: block;
+      }
+
+      .sidebar {
+        transform: translateX(-100%);
+      }
+
+      .sidebar.active {
+        transform: translateX(0);
+      }
+
+      .content-wrapper {
+        margin-left: 0;
+      }
+
+      .main-container {
+        padding: 0 10px;
+      }
+
+      .event-creator .post-box {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .event-creator img {
+        margin-bottom: 10px;
+      }
+
+      .event-creator .upload-controls {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .event-creator .upload-controls button {
+        width: 100%;
+        text-align: center;
+      }
+
+      .event-header img {
+        width: 40px;
+        height: 40px;
+      }
+
+      .event-header .user-info h3 {
+        font-size: 14px;
+      }
+
+      .event-header .user-info p {
+        font-size: 12px;
+      }
+
+      .event-content p {
+        font-size: 14px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .section h2 {
+        font-size: 16px;
+      }
+
+      .event-header img {
+        width: 36px;
+        height: 36px;
+      }
+
+      .event-header .user-info h3 {
+        font-size: 13px;
+      }
+
+      .event-header .user-info p {
+        font-size: 11px;
+      }
+
+      .event-content p {
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Navbar -->
+  <div class="navbar">
+    <div class="navbar-left">
+      <span class="material-icons hamburger" onclick="toggleSidebar()">menu</span>
+      <img src="hlogo.png" alt="HConnect Logo" />
+      <span>HConnect</span>
+    </div>
+    <div class="navbar-right">
+      <div class="username-container">
+        <div class="notification" onclick="showNotifications()">
+          <span class="material-icons">notifications</span>
+          <span class="badge" id="notificationBadge">0</span>
+        </div>
+        <span id="username">User</span>
+      </div>
+      <div class="profile-dropdown">
+        <div class="profile-pic-container">
+          <img id="profilePic" src="default-avatar.png" alt="Profile" onclick="toggleDropdown()" />
+          <div class="online-dot" id="onlineDot"></div>
+        </div>
+        <div class="dropdown-menu" id="dropdownMenu">
+        
+          <a href="profile.html">View Profile</a>
+          <a href="settings.html">Settings</a>
+          <a href="#" onclick="signOut()">Sign Out</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Left Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <h2>Navigation</h2>
+    <a href="dashboard.html"><span class="material-icons">home</span>Home</a>
+    <a href="complaints.html"><span class="material-icons">report</span>Complaints</a>
+    <a href="lostfound.html"><span class="material-icons">search</span>Lost & Found</a>
+    <a href="announcement.html"><span class="material-icons">campaign</span>Announcements</a>
+    <a href="event.html" class="active"><span class="material-icons">event</span>Events</a>
+    <a href="connect.html"><span class="material-icons">mail</span>Messages</a>
+  </div>
+
+  <!-- Main Content -->
+  <div class="content-wrapper">
+    <div class="main-container">
+      <!-- Event Post Creator -->
+      <div class="section">
+        <div class="event-creator">
+          <div class="post-box">
+            <img id="postUserPic" src="default-avatar.png" alt="User" />
+            <textarea id="fbEventDescription" placeholder="Share an event..."></textarea>
+          </div>
+          <div class="upload-controls">
+            <div class="photo-icon" onclick="document.getElementById('fbEventImage').click()">
+              <span class="material-icons">photo</span>
+              Photo
+            </div>
+            <input type="file" id="fbEventImage" accept="image/*" onchange="previewImage(event, 'fbEventImagePreview')" />
+            <button onclick="postFacebookStyleEvent()" id="postEventBtn">
+              <div class="spinner"></div>
+              <span>Post</span>
+            </button>
+          </div>
+          <img id="fbEventImagePreview" class="image-preview" alt="Image Preview" />
+        </div>
+      </div>
+
+      <!-- Event Feed -->
+      <div class="section">
+        <h2>
+          <span class="material-icons">event</span>
+          Event Feed
+        </h2>
+        <div class="event-feed" id="fbEventFeed">
+          <div class="loading">Loading events...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/10.10.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.10.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.10.0/firebase-database-compat.js"></script>
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyCAgdzfUF7cfktDdjf-8T8UgmK5p_4Ol9I",
+      authDomain: "hconnect-41c7c.firebaseapp.com",
+      projectId: "hconnect-41c7c",
+      storageBucket: "hconnect-41c7c.appspot.com",
+      messagingSenderId: "927970333668",
+      appId: "1:927970333668:web:541f523bea1a7f9549adf1"
+    };
+
+    // Cloudinary configuration
+    const cloudName = 'dw9x8q0ld';
+    const unsignedUploadPreset = 'hconnect_upload';
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+
+    let currentUser = {};
+    let unreadMessages = 0;
+
+    firebase.auth().onAuthStateChanged((user) => {
+      if (user) {
+        currentUser = {
+          uid: user.uid,
+          name: user.displayName || "User",
+          photo: user.photoURL || "default-avatar.png"
+        };
+        document.getElementById('username').textContent = currentUser.name;
+        document.getElementById('profilePic').src = currentUser.photo;
+        document.getElementById('postUserPic').src = currentUser.photo;
+        document.getElementById('onlineDot').style.display = 'block';
+        loadNotifications();
+        loadeventposts();
+      } else {
+        window.location.href = "index.html";
+      }
+    });
+
+    function loadNotifications() {
+      db.ref("messages").on("value", snapshot => {
+        const data = snapshot.val();
+        unreadMessages = 0;
+        if (data) {
+          Object.keys(data).forEach(chatId => {
+            if (chatId.includes(currentUser.uid)) {
+              const messages = Object.values(data[chatId]);
+              messages.forEach(msg => {
+                if (msg.recipientUid === currentUser.uid && !msg.read) {
+                  unreadMessages++;
+                }
+              });
+            }
+          });
+        }
+        updateNotifications();
+      });
+    }
+
+    function updateNotifications() {
+      const badge = document.getElementById('notificationBadge');
+      badge.textContent = unreadMessages;
+      badge.style.display = unreadMessages > 0 ? 'inline-block' : 'none';
+    }
+
+    function showNotifications() {
+      alert(`You have ${unreadMessages} unread messages.`);
+    }
+
+    function toggleDropdown() {
+      const menu = document.getElementById('dropdownMenu');
+      menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+    }
+
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      sidebar.classList.toggle('active');
+    }
+
+    function signOut() {
+      firebase.auth().signOut().then(() => {
+        window.location.href = "index.html";
+      }).catch(error => {
+        alert("Sign out failed: " + error.message);
+      });
+    }
+
+    window.onclick = function(event) {
+      if (!event.target.matches('#profilePic')) {
+        const dropdown = document.getElementById('dropdownMenu');
+        if (dropdown && dropdown.style.display === 'block') {
+          dropdown.style.display = 'none';
+        }
+      }
+    };
+
+    document.addEventListener('DOMContentLoaded', function() {
+      const sidebarLinks = document.querySelectorAll('.sidebar a');
+      sidebarLinks.forEach(link => link.classList.remove('active'));
+      const eventsLink = document.querySelector('.sidebar a[href="event.html"]');
+      if (eventsLink) {
+        eventsLink.classList.add('active');
+      }
+    });
+
+    function previewImage(event, previewId) {
+      const file = event.target.files[0];
+      const preview = document.getElementById(previewId);
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          preview.src = e.target.result;
+          preview.style.display = 'block';
+        };
+        reader.readAsDataURL(file);
+      } else {
+        preview.src = '';
+        preview.style.display = 'none';
+      }
+    }
+
+    async function postFacebookStyleEvent() {
+      const desc = document.getElementById('fbEventDescription').value.trim();
+      const file = document.getElementById('fbEventImage').files[0];
+      const userName = document.getElementById('username').textContent || "User";
+      const userPic = document.getElementById('profilePic').src || "default-avatar.png";
+      const dateStr = new Date().toLocaleString();
+      const postButton = document.getElementById('postEventBtn');
+      const preview = document.getElementById('fbEventImagePreview');
+
+      if (!desc && !file) {
+        alert("Please add a description or an image to post.");
+        return;
+      }
+
+      postButton.disabled = true;
+      postButton.classList.add('loading');
+
+      try {
+        let imageUrl = null;
+        if (file) {
+          const formData = new FormData();
+          formData.append("file", file);
+          formData.append("upload_preset", unsignedUploadPreset);
+
+          const response = await fetch(`https://api.cloudinary.com/v1_1/${cloudName}/upload`, {
+            method: "POST",
+            body: formData
+          });
+          const data = await response.json();
+          if (!response.ok) {
+            throw new Error(data.error?.message || 'Image upload failed');
+          }
+          imageUrl = data.secure_url;
+        }
+
+        const post = {
+          userName,
+          userPic,
+          dateStr,
+          desc,
+          imgURL: imageUrl || ''
+        };
+
+        await db.ref("eventPosts").push(post);
+        alert("Event posted successfully!");
+        document.getElementById('fbEventDescription').value = '';
+        document.getElementById('fbEventImage').value = '';
+        preview.src = '';
+        preview.style.display = 'none';
+      } catch (error) {
+        alert("Failed to post event: " + error.message);
+      } finally {
+        postButton.disabled = false;
+        postButton.classList.remove('loading');
+      }
+    }
+
+    function loadeventposts() {
+      const feed = document.getElementById('fbEventFeed');
+      db.ref("eventPosts").on("value", snapshot => {
+        const data = snapshot.val();
+        feed.innerHTML = "";
+
+        if (data) {
+          Object.values(data).reverse().forEach(post => {
+            const postHTML = `
+              <div class="event-item">
+                <div class="event-header">
+                  <img src="${post.userPic}" alt="${post.userName}'s Profile" />
+                  <div class="user-info">
+                    <h3>${post.userName}</h3>
+                    <p>${post.dateStr}</p>
+                  </div>
+                </div>
+                <div class="event-content">
+                  <p>${post.desc}</p>
+                  ${post.imgURL ? `<img src="${post.imgURL}" alt="Event Image" />` : ''}
+                </div>
+              </div>
+            `;
+            feed.insertAdjacentHTML('beforeend', postHTML);
+          });
+        } else {
+          feed.innerHTML = '<div class="loading">No events yet. Be the first to post!</div>';
+        }
+      }, error => {
+        feed.innerHTML = '<div class="loading">Failed to load events: ' + error.message + '</div>';
+      });
+    }
+  </script>
+</body>
+</html>

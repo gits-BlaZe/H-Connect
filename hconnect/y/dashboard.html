@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HConnect Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    /* Set background image on body */
+    body {
+      background-image: url('dashboard.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      position: relative;
+      z-index: 0;
+    }
+
+    /* Ensure UI containers are semi-transparent */
+    .navbar, .sidebar, .section, .item, .update-item, .navbar-left, .navbar-right {
+      background-color: rgba(255, 255, 255, 0.85);
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Modern Top Navbar */
+    .navbar {
+      padding: 15px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .navbar-left {
+      display: flex;
+      align-items: center;
+    }
+
+    .navbar-left .hamburger {
+      display: none;
+      font-size: 24px;
+      cursor: pointer;
+      color: #1b74e4;
+      margin-right: 15px;
+    }
+
+    .navbar-left img {
+      height: 40px;
+      margin-right: 10px;
+    }
+
+    .navbar-left span {
+      font-size: 22px;
+      font-weight: 600;
+      color: #1b74e4;
+    }
+
+    .navbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .username-container {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      position: relative;
+    }
+
+    .navbar-right .notification {
+      position: relative;
+      cursor: pointer;
+      order: -1;
+    }
+
+    .navbar-right .notification .material-icons {
+      font-size: 20px;
+      color: #666;
+      transition: color 0.2s ease;
+    }
+
+    .navbar-right .notification:hover .material-icons {
+      color: #1a73e8;
+    }
+
+    .navbar-right .notification .badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      background: #e63946;
+      color: #fff;
+      font-size: 9px;
+      font-weight: 600;
+      padding: 2px 4px;
+      border-radius: 10px;
+      display: none;
+    }
+
+    .navbar-right .username-container span {
+      font-size: 14px;
+      font-weight: 500;
+      color: #333;
+    }
+
+    .profile-dropdown {
+      position: relative;
+      display: inline-block;
+    }
+
+    .profile-dropdown .profile-pic-container {
+      position: relative;
+      display: inline-block;
+    }
+
+    .profile-dropdown img {
+      height: 36px;
+      width: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    .profile-dropdown .online-dot {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 14px;
+      height: 14px;
+      background: #2ecc71;
+      border-radius: 50%;
+      border: 2px solid #fff;
+    }
+
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: 48px;
+      background-color: white;
+      min-width: 140px;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+      border-radius: 6px;
+      z-index: 1002;
+      overflow: hidden;
+    }
+
+    .dropdown-menu a {
+      display: block;
+      padding: 10px;
+      color: #333;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .dropdown-menu a:hover {
+      background-color: #f0f0f0;
+    }
+
+    /* Left Sidebar */
+    .sidebar {
+      width: 220px;
+      height: calc(100vh - 70px);
+      position: fixed;
+      top: 70px;
+      left: 0;
+      padding: 20px;
+      box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+      transition: transform 0.3s ease;
+      z-index: 999;
+    }
+
+    .sidebar h2 {
+      font-size: 18px;
+      font-weight: 600;
+      color: #1b74e4;
+      margin-bottom: 20px;
+    }
+
+    .sidebar a {
+      display: flex;
+      align-items: center;
+      padding: 10px;
+      color: #333;
+      text-decoration: none;
+      font-size: 14px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      transition: background 0.3s ease;
+    }
+
+    .sidebar a:hover {
+      background-color: #f0f0f0;
+    }
+
+    .sidebar a.active {
+      background-color: #1b74e4;
+      color: #fff;
+    }
+
+    .sidebar a .material-icons {
+      margin-right: 10px;
+      font-size: 20px;
+    }
+
+    /* Content Area */
+    .content-wrapper {
+      margin-left: 220px;
+      padding-top: 20px;
+    }
+
+    .main-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .section {
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      animation: fadeIn 0.5s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: translateY(10px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .section h2 {
+      margin-bottom: 15px;
+      color: #1b74e4;
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    /* Updates Section */
+    .update-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+    }
+
+    .update-item {
+      background-color: #f9f9f9;
+      padding: 15px;
+      border-radius: 8px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .update-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    }
+
+    .update-item p {
+      font-size: 14px;
+      color: #333;
+      line-height: 1.5;
+    }
+
+    .update-item p strong {
+      color: #1b74e4;
+    }
+
+    /* Item List for Other Sections */
+    .item-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+    }
+
+    .item {
+      background-color: #f9f9f9;
+      padding: 15px;
+      border-radius: 8px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    }
+
+    .item h3 {
+      font-size: 16px;
+      color: #1b74e4;
+      margin-bottom: 5px;
+    }
+
+    .item p {
+      font-size: 14px;
+      color: #333;
+      line-height: 1.5;
+    }
+
+    .item img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      margin-top: 10px;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .navbar-left .hamburger {
+        display: block;
+      }
+
+      .sidebar {
+        transform: translateX(-100%);
+      }
+
+      .sidebar.active {
+        transform: translateX(0);
+      }
+
+      .content-wrapper {
+        margin-left: 0;
+      }
+
+      .update-list, .item-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .section {
+        padding: 10px;
+      }
+
+      .section h2 {
+        font-size: 18px;
+      }
+
+      .update-item, .item {
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Navbar -->
+  <div class="navbar">
+    <div class="navbar-left">
+      <span class="material-icons hamburger" onclick="toggleSidebar()">menu</span>
+      <img src="hlogo.png" alt="HConnect Logo" />
+      <span>HConnect</span>
+    </div>
+    <div class="navbar-right">
+      <div class="username-container">
+        <div class="notification" onclick="showNotifications()">
+          <span class="material-icons">notifications</span>
+          <span class="badge" id="notificationBadge">0</span>
+        </div>
+        <span id="username">User</span>
+      </div>
+      <div class="profile-dropdown">
+        <div class="profile-pic-container">
+          <img id="profilePic" src="default-avatar.png" alt="Profile" onclick="toggleDropdown()" />
+          <div class="online-dot" id="onlineDot"></div>
+        </div>
+        <div class="dropdown-menu" id="dropdownMenu">
+  
+          <a href="profile.html">View Profile</a>
+          <a href="settings.html">Settings</a>
+          <a href="#" onclick="signOut()">Sign Out</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Left Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <h2>Navigation</h2>
+    <a href="dashboard.html" class="active"><span class="material-icons">home</span>Home</a>
+    <a href="complaints.html"><span class="material-icons">report</span>Complaints</a>
+    <a href="lostfound.html"><span class="material-icons">search</span>Lost & Found</a>
+    <a href="announcement.html"><span class="material-icons">campaign</span>Announcements</a>
+    <a href="event.html"><span class="material-icons">event</span>Events</a>
+    <a href="connect.html"><span class="material-icons">mail</span>Messages</a>
+  </div>
+
+  <!-- Content Area -->
+  <div class="content-wrapper">
+    <div class="main-container">
+      <!-- Updates from Management -->
+      <div class="section" id="updates">
+        <h2>Updates from Management</h2>
+        <div class="update-list">
+          <div class="update-item">
+            <p><strong>Maintenance:</strong> Water supply will be off from 10AM–12PM today.</p>
+          </div>
+          <div class="update-item">
+            <p><strong>Notice:</strong> Hostel gate closes at 10PM sharp. Late entry not allowed.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Complaints -->
+      <div class="section" id="complaints">
+        <h2>Recent Complaints</h2>
+        <div class="item-list" id="complaintList"></div>
+      </div>
+
+      <!-- Recent Announcements -->
+      <div class="section" id="announcements">
+        <h2>Recent Announcements</h2>
+        <div class="item-list" id="announcementList"></div>
+      </div>
+
+      <!-- Recent Lost & Found -->
+      <div class="section" id="lostFound">
+        <h2>Recent Lost & Found</h2>
+        <div class="item-list" id="lostFoundList"></div>
+      </div>
+
+      <!-- Recent Events -->
+      <div class="section" id="events">
+        <h2>Recent Events</h2>
+        <div class="item-list" id="eventList"></div>
+      </div>
+
+      <!-- Mess Menu -->
+      <div class="section" id="messMenu">
+        <h2>Mess Menu</h2>
+        <div class="item-list">
+          <div class="item">
+            <h3>For Locals</h3>
+            <p>Idli, Dosa, Sambar, Chutney</p>
+          </div>
+          <div class="item">
+            <h3>For Internationals</h3>
+            <p>Egg, Daal, Rice, Veg Stew</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/10.10.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.10.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.10.0/firebase-database-compat.js"></script>
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyCAgdzfUF7cfktDdjf-8T8UgmK5p_4Ol9I",
+      authDomain: "hconnect-41c7c.firebaseapp.com",
+      databaseURL: "https://hconnect-41c7c-default-rtdb.firebaseio.com",
+      projectId: "hconnect-41c7c",
+      storageBucket: "hconnect-41c7c.appspot.com",
+      messagingSenderId: "927970333668",
+      appId: "1:927970333668:web:541f523bea1a7f9549adf1"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+
+    let currentUser = {};
+    let unreadMessages = 0;
+
+    firebase.auth().onAuthStateChanged((user) => {
+      if (user) {
+        currentUser = {
+          uid: user.uid,
+          name: user.displayName || "User",
+          photo: user.photoURL || "default-avatar.png"
+        };
+        document.getElementById('username').textContent = currentUser.name;
+        document.getElementById('profilePic').src = currentUser.photo;
+        document.getElementById('onlineDot').style.display = 'block';
+        loadNotifications();
+        loadComplaints();
+        loadAnnouncements();
+        loadLostFound();
+        loadEvents();
+      } else {
+        window.location.href = "index.html";
+      }
+    });
+
+    function loadComplaints() {
+      db.ref("complaints").orderByChild("date").limitToLast(2).on("value", snapshot => {
+        const data = snapshot.val() || {};
+        renderItems(data, "complaintList", item => `
+          <div class="item">
+            <h3>${item.title}</h3>
+            <p>${item.description}</p>
+            <p><strong>Date:</strong> ${new Date(item.date).toLocaleString()}</p>
+          </div>
+        `);
+      });
+    }
+
+    function loadAnnouncements() {
+      db.ref("announcements").orderByChild("date").limitToLast(2).on("value", snapshot => {
+        const data = snapshot.val() || {};
+        renderItems(data, "announcementList", item => `
+          <div class="item">
+            <h3>${item.title}</h3>
+            <p>${item.description}</p>
+            <p><strong>Date:</strong> ${new Date(item.date).toLocaleString()}</p>
+            ${item.imageUrl ? `<img src="${item.imageUrl}" alt="${item.title}" />` : ''}
+          </div>
+        `);
+      });
+    }
+
+    function loadLostFound() {
+      db.ref("lostFound").orderByChild("date").limitToLast(2).on("value", snapshot => {
+        const data = snapshot.val() || {};
+        renderItems(data, "lostFoundList", item => `
+          <div class="item">
+            <h3>${item.title} (${item.type})</h3>
+            <p>${item.description}</p>
+            <p><strong>Date:</strong> ${new Date(item.date).toLocaleString()}</p>
+            ${item.imageUrl ? `<img src="${item.imageUrl}" alt="${item.title}" />` : ''}
+          </div>
+        `);
+      });
+    }
+
+    function loadEvents() {
+      db.ref("events").orderByChild("date").limitToLast(2).on("value", snapshot => {
+        const data = snapshot.val() || {};
+        renderItems(data, "eventList", item => `
+          <div class="item">
+            <h3>${item.title}</h3>
+            <p>${item.description}</p>
+            <p><strong>Date:</strong> ${new Date(item.date).toLocaleString()}</p>
+            ${item.imageUrl ? `<img src="${item.imageUrl}" alt="${item.title}" />` : ''}
+          </div>
+        `);
+      });
+    }
+
+    function renderItems(data, containerId, templateFn) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = "";
+      const items = Object.values(data).sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 2);
+      if (items.length === 0) {
+        container.innerHTML = '<div style="text-align: center; color: #666;">No items found.</div>';
+      } else {
+        items.forEach(item => {
+          container.innerHTML += templateFn(item);
+        });
+      }
+    }
+
+    function loadNotifications() {
+      db.ref("messages").on("value", snapshot => {
+        const data = snapshot.val();
+        unreadMessages = 0;
+        if (data) {
+          Object.keys(data).forEach(chatId => {
+            if (chatId.includes(currentUser.uid)) {
+              const messages = Object.values(data[chatId]);
+              messages.forEach(msg => {
+                if (msg.recipientUid === currentUser.uid && !msg.read) {
+                  unreadMessages++;
+                }
+              });
+            }
+          });
+        }
+        updateNotifications();
+      });
+    }
+
+    function updateNotifications() {
+      const badge = document.getElementById('notificationBadge');
+      badge.textContent = unreadMessages;
+      badge.style.display = unreadMessages > 0 ? 'inline-block' : 'none';
+    }
+
+    function showNotifications() {
+      alert(`You have ${unreadMessages} unread messages.`);
+    }
+
+    function toggleDropdown() {
+      const menu = document.getElementById("dropdownMenu");
+      menu.style.display = menu.style.display === "block" ? "none" : "block";
+    }
+
+    function toggleSidebar() {
+      const sidebar = document.getElementById("sidebar");
+      sidebar.classList.toggle("active");
+    }
+
+    function signOut() {
+      firebase.auth().signOut().then(() => {
+        window.location.href = "index.html";
+      }).catch(error => {
+        alert("Sign out failed: " + error.message);
+      });
+    }
+
+    window.onclick = function(event) {
+      if (!event.target.matches('#profilePic')) {
+        const dropdown = document.getElementById('dropdownMenu');
+        if (dropdown && dropdown.style.display === 'block') {
+          dropdown.style.display = 'none';
+        }
+      }
+    }
+  </script>
+</body>
+</html>

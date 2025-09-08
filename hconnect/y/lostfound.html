@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HConnect | Lost & Found</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <style>
+  body {
+    font-family: 'Poppins',sans-serif;
+    background-image: url('mountains.jpg');
+    background-size: cover; 
+    background-position: center; 
+    background-repeat: no-repeat; 
+    background-attachment: fixed; 
+    margin: 0; 
+    padding: 0;
+    min-height: 100vh; 
+    z-index: 0; 
+} 
+
+    /* Modern Top Navbar */
+    .navbar {
+      background-color: #fff;
+      padding: 15px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .navbar-left {
+      display: flex;
+      align-items: center;
+    }
+
+    .navbar-left .hamburger {
+      display: none;
+      font-size: 24px;
+      cursor: pointer;
+      color: #1b74e4;
+      margin-right: 15px;
+    }
+
+    .navbar-left img {
+      height: 40px;
+      margin-right: 10px;
+    }
+
+    .navbar-left span {
+      font-size: 22px;
+      font-weight: 600;
+      color: #1b74e4;
+    }
+
+    .navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+    .navbar-right span {
+      font-size: 15px;
+      font-weight: 500;
+      color: #333;
+    }
+
+    .username-container {
+  display: flex;
+  align-items: center;
+  gap: 12px; /* Gap between notification and username */
+  position: relative;
+}
+
+/* Notification Icon */
+.navbar-right .notification {
+  position: relative;
+  cursor: pointer;
+  order: -1; /* Ensure notification is leftmost in flex container */
+}
+
+/* Notification Icon Styling */
+.navbar-right .notification .material-icons {
+  font-size: 20px;
+  color: #666;
+  transition: color 0.2s ease;
+}
+
+.navbar-right .notification:hover .material-icons {
+  color: #1a73e8;
+}
+
+.navbar-right .notification .badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background: #e63946;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 600;
+  padding: 2px 4px;
+  border-radius: 10px;
+  display: none;
+}
+
+/* Username */
+.navbar-right .username-container span {
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+}
+
+    .profile-dropdown {
+      position: relative;
+      display: inline-block;
+    }
+
+    .profile-dropdown img {
+      height: 36px;
+      width: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+    .profile-dropdown img:hover {
+      border-color: #1b74e4;
+    }
+
+    .profile-dropdown .online-dot {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 14px;
+      height: 14px;
+      background: #2ecc71;
+      border-radius: 50%;
+      border: 2px solid #fff;
+    }
+
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: 48px;
+      background-color: white;
+      min-width: 140px;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+      border-radius: 6px;
+      z-index: 1002;
+      overflow: hidden;
+    }
+
+    .dropdown-menu a {
+      display: block;
+      padding: 10px;
+      color: #333;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .dropdown-menu a:hover {
+      background-color: #f0f0f0;
+    }
+
+    /* Left Sidebar */
+    .sidebar {
+    width: 220px !important; /* Force fixed width */
+    min-width: 220px; /* Prevent shrinking */
+    max-width: 220px; /* Prevent expanding */
+    overflow-x: hidden; /* Hide horizontal overflow */
+    word-wrap: break-word; /* Break long words */
+    white-space: normal; /* Allow text wrapping */
+    background-color: #fff;
+    height: calc(100vh - 70px);
+    position: fixed;
+    top: 70px;
+    left: 0;
+    padding: 20px;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease;
+    z-index: 999;
+    display: block; /* Use block instead of flex to avoid dynamic resizing */
+}
+
+
+
+    .sidebar h2 {
+      font-size: 18px;
+      font-weight: 600;
+      color: #1b74e4;
+      margin-bottom: 20px;
+    }
+
+    .sidebar a {
+    display: block; /* Block for consistent width */
+    padding: 10px;
+    color: #333;
+    text-decoration: none;
+    font-size: 14px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    transition: background 0.3s ease;
+    white-space: nowrap; /* Prevent text wrapping in links */
+    overflow: hidden; /* Hide overflow */
+    text-overflow: ellipsis; /* Add ellipsis for long text */
+}
+
+    .sidebar a:hover {
+      background-color: #f0f0f0;
+    }
+
+    .sidebar a.active {
+      background-color: #1b74e4;
+      color: #fff;
+    }
+
+    .sidebar a .material-icons {
+      margin-right: 10px;
+      font-size: 20px;
+    }
+
+    /* Content Area */
+    .content-wrapper {
+    margin-left: 220px; /* Match sidebar width */
+    padding-top: 20px;
+}
+
+    .search-container {
+      margin: auto;
+  width: 50%;
+  max-width: 1000;
+  padding: 10px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 12px 16px 12px 44px;
+      font-size: 15px;
+      border: 1px solid #ccc;
+      border-radius: 30px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      background: #fff url('https://cdn-icons-png.flaticon.com/512/622/622669.png') no-repeat 14px center;
+      background-size: 20px;
+      transition: all 0.3s ease;
+    }
+
+    .search-input:focus {
+      border-color: #1b74e4;
+      box-shadow: 0 0 0 3px rgba(74, 20, 140, 0.1);
+      outline: none;
+    }
+
+    .content {
+      max-width: 1000px;
+      margin: 20px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr); /* 3 items per row */
+      gap: 20px;
+    }
+
+    .item {
+      background: #fff;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .item img {
+      width: 100%;
+      height: 200px;
+      object-fit: contain;
+      border-radius: 8px;
+      margin-top: 10px;
+    }
+
+    .item h3 {
+      margin: 0 0 5px 0;
+      font-size: 18px;
+      color: #1b74e4;
+    }
+
+    .item p {
+      margin: 5px 0;
+      font-size: 14px;
+      color: #444;
+    }
+
+    /* Report Button */
+    .content-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1000px;
+      margin: 0 auto 20px;
+      padding: 0 20px;
+    }
+
+    .content-header span {
+      font-size: 20px;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .content-header button {
+      background: #1b74e4;
+      color: #fff;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .content-header button:hover {
+      background-color: #380a6b;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+    .sidebar {
+        width: 220px !important; /* Maintain width on smaller screens */
+        min-width: 220px;
+        max-width: 220px;
+        transform: translateX(-100%);
+    }
+    .sidebar.active {
+      transform: translateX(0);
+      }
+
+      .content-wrapper {
+        margin-left: 0;
+      }
+
+      .sub-navbar {
+        justify-content: center;
+        gap: 15px;
+      }
+
+      .sub-navbar a {
+        padding: 8px 12px;
+        font-size: 14px;
+      }
+
+      .event-creator .post-box {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .event-creator img {
+        margin-bottom: 10px;
+      }
+
+      .event-creator .upload-controls {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .event-creator .upload-controls button {
+        width: 100%;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .section h2 {
+        font-size: 14px;
+      }
+
+      .event-header img {
+        width: 32px;
+        height: 32px;
+      }
+
+      .event-header .user-info h3 {
+        font-size: 13px;
+      }
+
+      .event-header .user-info p {
+        font-size: 11px;
+      }
+
+      .event-content p {
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Modern Top Navbar -->
+<div class="navbar">
+  <div class="navbar-left">
+    <span class="material-icons hamburger" onclick="toggleSidebar('navSidebar')">menu</span>
+    <span class="material-icons hamburger" onclick="toggleSidebar('chatSidebar')">chat</span>
+    <img src="hlogo.png" alt="HConnect Logo" />
+    <span>HConnect</span>
+  </div>
+  <div class="navbar-right">
+    <div class="username-container">
+      <span id="username">User</span>
+      <div class="notification" onclick="showNotifications()">
+        <span class="material-icons">notifications</span>
+        <span class="badge" id="notificationBadge">0</span>
+      </div>
+    </div>
+    <div class="profile-dropdown">
+      <div class="profile-pic-container">
+        <img id="profilePic" src="default-avatar.png" alt="Profile" onclick="toggleDropdown()" />
+        <div class="online-dot" id="onlineDot"></div>
+      </div>
+      <div class="dropdown-menu" id="dropdownMenu">
+        <a href="profile.html">View Profile</a>
+        <a href="settings.html">Settings</a>
+        <a href="#" onclick="signOut()">Sign Out</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <!-- Left Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <h2>Navigation</h2>
+    <a href="dashboard.html"><span class="material-icons">home</span>Home</a>
+    <a href="complaints.html"><span class="material-icons">report</span>Complaints</a>
+    <a href="lostfound.html" class="active"><span class="material-icons">search</span>Lost & Found</a>
+    <a href="announcement.html"><span class="material-icons">campaign</span>Announcement</a>
+    <a href="event.html"><span class="material-icons">event</span>Events</a>
+    <a href="connect.html"><span class="material-icons">mail</span>Messages</a>
+  </div>
+
+  <!-- Content Area -->
+  <div class="content-wrapper">
+    <div class="content-header">
+      <span>Lost & Found</span>
+      <button onclick="location.href='report.html'">Report Lost/Found</button>
+    </div>
+
+    <div class="search-container">
+      <input 
+        type="text" 
+        id="searchInput" 
+        class="search-input"
+        placeholder="Search items by title, type, or description..." 
+        oninput="filterItems()" 
+      />
+    </div>
+
+    <div class="content" id="itemsContainer">
+      <!-- Lost & Found items will be inserted here -->
+    </div>
+  </div>
+
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyCAgdzfUF7cfktDdjf-8T8UgmK5p_4Ol9I",
+      authDomain: "hconnect-41c7c.firebaseapp.com",
+      databaseURL: "https://hconnect-41c7c-default-rtdb.firebaseio.com",
+      projectId: "hconnect-41c7c",
+      storageBucket: "hconnect-41c7c.appspot.com",
+      messagingSenderId: "927970333668",
+      appId: "1:927970333668:web:541f523bea1a7f9549adf1"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+
+    let allItems = {};
+
+    function loadItems() {
+      const container = document.getElementById("itemsContainer");
+
+      db.ref("lostFound").on("value", snapshot => {
+        allItems = snapshot.val() || {};
+        renderItems(allItems);
+      });
+    }
+
+    function renderItems(items) {
+      const container = document.getElementById("itemsContainer");
+      container.innerHTML = "";
+
+      for (let key in items) {
+        const item = items[key];
+        container.innerHTML += `
+          <div class="item">
+            <h3>${item.title} (${item.type})</h3>
+            <p>${item.description}</p>
+            <img src="${item.imageUrl}" alt="${item.title}" />
+            <p><strong>Date:</strong> ${new Date(item.date).toLocaleString()}</p>
+          </div>
+        `;
+      }
+    }
+
+    function filterItems() {
+      const query = document.getElementById("searchInput").value.toLowerCase();
+      const filteredItems = {};
+
+      for (let key in allItems) {
+        const item = allItems[key];
+        const content = `${item.title} ${item.description} ${item.type}`.toLowerCase();
+        if (content.includes(query)) {
+          filteredItems[key] = item;
+        }
+      }
+
+      renderItems(filteredItems);
+    }
+
+    function toggleDropdown() {
+      const menu = document.getElementById("dropdownMenu");
+      menu.style.display = menu.style.display === "block" ? "none" : "block";
+    }
+
+    function toggleSidebar() {
+      const sidebar = document.getElementById("sidebar");
+      sidebar.classList.toggle("active");
+    }
+
+    function signOut() {
+      firebase.auth().signOut().then(() => {
+        window.location.href = "index.html";
+      }).catch(error => {
+        console.error("Sign out error", error);
+      });
+    }
+
+    firebase.auth().onAuthStateChanged((user) => {
+      if (user) {
+        document.getElementById('username').textContent = user.displayName || "User";
+        document.getElementById('profilePic').src = user.photoURL || "default-avatar.png";
+        document.getElementById('postUserPic').src = user.photoURL || "default-avatar.png";
+      } else {
+        window.location.href = "index.html";
+      }
+    });
+
+    loadItems();
+  </script>
+</body>
+</html>
